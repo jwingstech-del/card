@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>산드라 · 웹 명함</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <main class="card-wrapper">
+    <article class="card" aria-label="산드라 웹 명함">
+      <header class="card-header">
+        <button type="button" class="avatar" id="avatarBtn" aria-label="캐릭터와 춤추기">
+          <span class="greeting-bubble" id="greetingBubble" aria-hidden="true">신나요! 🎵</span>
+          <svg class="character" id="characterSvg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fdf4ff"/>
+                <stop offset="100%" stop-color="#ede9fe"/>
+              </linearGradient>
+              <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFF0E6"/>
+                <stop offset="100%" stop-color="#FFDCC8"/>
+              </linearGradient>
+              <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#d8b4fe"/>
+                <stop offset="45%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+              <linearGradient id="hairShine" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#e9d5ff" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#e9d5ff" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="sweaterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fef3c7"/>
+                <stop offset="100%" stop-color="#fde68a"/>
+              </linearGradient>
+              <linearGradient id="capGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1e1b4b"/>
+                <stop offset="100%" stop-color="#312e81"/>
+              </linearGradient>
+            </defs>
+
+            <circle cx="100" cy="100" r="92" fill="url(#bgGrad)"/>
+            <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(167,139,250,0.3)" stroke-width="1.5"/>
+
+            <g class="body-group">
+              <!-- 머리카락 (뒤 · 어깨 뒤로) -->
+              <path d="M70 76 Q58 98 64 124 Q72 138 80 132 Q74 108 76 84" fill="url(#hairGrad)"/>
+              <path d="M130 76 Q142 98 136 124 Q128 138 120 132 Q126 108 124 84" fill="url(#hairGrad)"/>
+
+              <!-- 스웨터 -->
+              <path d="M56 164 Q72 154 100 156 Q128 154 144 164 L152 200 L48 200 Z" fill="url(#sweaterGrad)"/>
+              <path d="M74 160 Q100 166 126 160 L122 164 Q100 170 78 164 Z" fill="#fde68a"/>
+              <circle cx="100" cy="174" r="4" fill="#fbbf24" opacity="0.6"/>
+
+              <!-- 목 -->
+              <path d="M88 142 Q100 144 112 142 L110 164 Q100 166 90 164 Z" fill="#FFDCC8"/>
+            </g>
+
+            <g class="head-group">
+              <!-- 얼굴 -->
+              <ellipse class="face" cx="100" cy="92" rx="42" ry="46" fill="url(#skinGrad)"/>
+
+              <!-- 귀 -->
+              <ellipse cx="60" cy="94" rx="6" ry="10" fill="#FFDCC8"/>
+              <ellipse cx="140" cy="94" rx="6" ry="10" fill="#FFDCC8"/>
+
+              <!-- 머리 윗볼륨 (학사모 아래) -->
+              <ellipse cx="100" cy="66" rx="46" ry="18" fill="url(#hairGrad)"/>
+
+              <!-- 옆머리 (턱선까지) -->
+              <path d="M58 68 Q54 82 58 96 Q64 104 70 98 Q66 84 64 72" fill="#9333ea"/>
+              <path d="M142 68 Q146 82 142 96 Q136 104 130 98 Q134 84 136 72" fill="#9333ea"/>
+
+              <!-- 앞머리 -->
+              <path d="M66 68 Q100 74 134 68 Q128 80 100 78 Q72 80 66 68" fill="url(#hairGrad)"/>
+              <path d="M70 70 Q100 76 130 70 Q124 78 100 76 Q76 78 70 70" fill="url(#hairShine)"/>
+
+              <!-- 학사모 -->
+              <g class="cap-group">
+                <ellipse cx="100" cy="62" rx="50" ry="9" fill="url(#capGrad)"/>
+                <path d="M60 62 L140 62 L126 48 L74 48 Z" fill="url(#capGrad)"/>
+                <path d="M74 48 L126 48 L132 42 L68 42 Z" fill="#4338ca"/>
+                <circle cx="126" cy="50" r="3" fill="#fbbf24"/>
+                <g class="cap-tassel">
+                  <path d="M126 50 Q136 62 132 76" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="132" cy="78" r="4" fill="#fbbf24"/>
+                </g>
+              </g>
+
+              <!-- 눈 -->
+              <g class="eye" data-cx="84" data-cy="92">
+                <ellipse cx="84" cy="92" rx="13" ry="15" fill="#fff"/>
+                <g class="pupil-group">
+                  <circle class="pupil" cx="0" cy="0" r="7" fill="#4c1d95"/>
+                  <circle class="pupil-shine" cx="3" cy="-3" r="3" fill="#fff"/>
+                  <circle class="pupil-shine" cx="-2" cy="2" r="1.5" fill="#fff" opacity="0.7"/>
+                </g>
+              </g>
+              <g class="eye" data-cx="116" data-cy="92">
+                <ellipse cx="116" cy="92" rx="13" ry="15" fill="#fff"/>
+                <g class="pupil-group">
+                  <circle class="pupil" cx="0" cy="0" r="7" fill="#4c1d95"/>
+                  <circle class="pupil-shine" cx="3" cy="-3" r="3" fill="#fff"/>
+                  <circle class="pupil-shine" cx="-2" cy="2" r="1.5" fill="#fff" opacity="0.7"/>
+                </g>
+              </g>
+
+              <!-- 검정 안경 -->
+              <g class="glasses">
+                <circle cx="84" cy="92" r="20" fill="none" stroke="#111" stroke-width="3"/>
+                <circle cx="116" cy="92" r="20" fill="none" stroke="#111" stroke-width="3"/>
+                <path d="M104 92 L96 92" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+                <line x1="64" y1="92" x2="58" y2="90" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+                <line x1="136" y1="92" x2="142" y2="90" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+              </g>
+
+              <!-- 눈썹 -->
+              <path class="eyebrow eyebrow-left" d="M70 78 Q84 72 98 78" stroke="#7c3aed" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
+              <path class="eyebrow eyebrow-right" d="M102 78 Q116 72 130 78" stroke="#7c3aed" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
+
+              <!-- 볼 -->
+              <ellipse class="cheek cheek-left" cx="66" cy="104" rx="12" ry="8" fill="#fda4af" opacity="0.65"/>
+              <ellipse class="cheek cheek-right" cx="134" cy="104" rx="12" ry="8" fill="#fda4af" opacity="0.65"/>
+
+              <!-- 입 -->
+              <path class="mouth" id="mouth" d="M92 118 Q100 124 108 118" stroke="#f472b6" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M94 118 Q100 122 106 118" fill="#fecdd3" opacity="0.6"/>
+            </g>
+          </svg>
+          <span class="avatar-ring"></span>
+        </button>
+        <p class="badge">Digital Business Card</p>
+      </header>
+
+      <section class="card-body">
+        <h1 class="name">산드라</h1>
+        <p class="role">대표</p>
+        <p class="tagline">AI와 함께 놀고 있습니다. 같이 노실 분?</p>
+      </section>
+
+      <section class="contact">
+        <a class="contact-item" href="mailto:kdio@sandra.com" data-copy="kdio@sandra.com">
+          <span class="icon" aria-hidden="true">✉</span>
+          <span class="label">kdio@sandra.com</span>
+        </a>
+        <a class="contact-item" href="tel:01011111111" data-copy="010-1111-1111">
+          <span class="icon" aria-hidden="true">☎</span>
+          <span class="label">010-1111-1111</span>
+        </a>
+      </section>
+
+      <a class="btn btn-linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+        <svg class="linkedin-icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.062 2.062 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+      </a>
+
+      <footer class="card-footer">
+        <button type="button" class="btn btn-primary" id="copyAll">연락처 복사</button>
+        <button type="button" class="btn btn-ghost" id="shareCard">공유하기</button>
+      </footer>
+    </article>
+
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
